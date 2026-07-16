@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuyển Sinh & Hướng Nghiệp TRƯỜNG DUY</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        cyberDark: '#030712',
+                        cyberCard: 'rgba(17, 24, 39, 0.7)',
+                        brandTeal: '#06b6d4',       /* Cyan-500 */
+                        brandTealDark: '#0891b2',   /* Cyan-600 */
+                        brandTealGlow: 'rgba(6, 182, 212, 0.15)',
+                        brandGreen: '#10b981',      /* Emerald-500 */
+                        brandSage: '#a7f3d0',       /* Emerald-200 */
+                    },
+                    boxShadow: {
+                        'neon-teal': '0 0 15px rgba(6, 182, 212, 0.3)',
+                        'neon-green': '0 0 15px rgba(16, 189, 129, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Tinh chỉnh scrollbar phong cách công nghệ */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030712;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+
+        /* Định vị dropdown chuẩn đẹp tránh bị che khuất */
+        .nav-item-dropdown {
+            position: relative;
+        }
+        .dropdown-menu-list {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #111827;
+            min-width: 280px;
+            list-style: none;
+            padding: 8px 0;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            z-index: 999;
+            visibility: hidden;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+        }
+        .nav-item-dropdown:hover .dropdown-menu-list {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .dropdown-menu-list a {
+            display: block;
+            padding: 10px 20px;
+            color: #d1d5db !important;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .dropdown-menu-list a:hover {
+            background-color: rgba(6, 182, 212, 0.1);
+            color: #06b6d4 !important;
+            padding-left: 24px;
+        }
+    </style>
+</head>
+<body class="bg-cyberDark text-slate-100 min-h-screen flex flex-col justify-between selection:bg-brandTeal selection:text-cyberDark">
+
+    <header class="bg-slate-950/80 backdrop-blur-md sticky top-0 z-50 border-b border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="#" onclick="showSection('home')" class="flex items-center space-x-3 group">
+                    <div class="relative">
+                        <div class="absolute -inset-1 bg-brandTeal rounded-full blur opacity-40 group-hover:opacity-75 transition duration-300"></div>
+                        <img src="image_40ad45.png" alt="Logo TD" class="relative h-12 w-auto object-contain rounded-full bg-slate-950" onerror="this.src='https://placehold.co/100?text=TD'">
+                    </div>
+                    <div class="border-l-2 border-brandTeal/60 pl-3">
+                        <span class="block text-xl font-extrabold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-brandTeal">HƯỚNG NGHIỆP TD</span>
+                        <span class="block text-[10px] text-brandTeal font-bold tracking-widest uppercase">Cổng tuyển sinh trực tuyến</span>
+                    </div>
+                </a>
+
+                <div class="hidden md:flex items-center space-x-3">
+                    <button onclick="showSection('calc')" class="bg-gradient-to-r from-brandTeal to-brandTealDark hover:shadow-neon-teal text-slate-950 px-4 py-2 rounded-full text-xs font-extrabold tracking-wide transition-all duration-300 transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-calculator mr-1"></i> Tính điểm học bạ
+                    </button>
+                    <button onclick="alert('Hệ thống đang cập nhật đề án tuyển sinh mới nhất năm 2026')" class="border border-slate-800 hover:border-brandTeal/50 text-slate-300 hover:text-brandTeal bg-slate-900/50 px-4 py-2 rounded-full text-xs font-bold transition-all">
+                        Đề án tuyển sinh
+                    </button>
+                    <button onclick="alert('Hệ thống đang tổng hợp điểm chuẩn các trường')" class="border border-slate-800 hover:border-brandTeal/50 text-slate-300 hover:text-brandTeal bg-slate-900/50 px-4 py-2 rounded-full text-xs font-bold transition-all">
+                        Điểm chuẩn ĐH
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <nav class="bg-slate-900/60 border-t border-b border-slate-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-wrap items-center space-x-1 py-1">
+                    <a href="#" onclick="showSection('home')" class="text-slate-200 hover:text-brandTeal hover:bg-slate-800/50 px-4 py-3 rounded-lg font-semibold text-sm transition-all whitespace-nowrap"><i class="fa-solid fa-house mr-1.5 text-brandTeal"></i>Trang chủ</a>
+
+                    <div class="nav-item-dropdown">
+                        <a href="#" class="text-slate-200 hover:text-brandTeal hover:bg-slate-800/50 px-4 py-3 rounded-lg font-semibold text-sm flex items-center gap-1.5 transition-all whitespace-nowrap">
+                            Hướng nghiệp <i class="fa-solid fa-chevron-down text-[10px] opacity-75"></i>
+                        </a>
+                        <ul class="dropdown-menu-list">
+                            <li><a href="#" onclick="showSection('mbti')"><i class="fa-solid fa-brain mr-2.5 text-brandTeal"></i>Trắc nghiệm tính cách MBTI</a></li>
+                            <li><a href="#" onclick="alert('Tính năng đang được cập nhật')"><i class="fa-solid fa-calendar-days mr-2.5 text-brandTeal"></i>Sự kiện tư vấn hướng nghiệp</a></li>
+                            <li><a href="#" onclick="alert('Tính năng đang được cập nhật')"><i class="fa-solid fa-users mr-2.5 text-brandTeal"></i>Cộng đồng học sinh</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="nav-item-dropdown">
+                        <a href="#" class="text-slate-200 hover:text-brandTeal hover:bg-slate-800/50 px-4 py-3 rounded-lg font-semibold text-sm flex items-center gap-1.5 transition-all whitespace-nowrap">
+                            Tuyển sinh vào 10 <i class="fa-solid fa-chevron-down text-[10px] opacity-75"></i>
+                        </a>
+                        <ul class="dropdown-menu-list">
+                            <li><a href="#" onclick="showSection('chon-ban')"><i class="fa-solid fa-graduation-cap mr-2.5 text-brandTeal"></i>Trắc nghiệm chọn ban học lớp 10</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="nav-item-dropdown">
+                        <a href="#" class="text-slate-200 hover:text-brandTeal hover:bg-slate-800/50 px-4 py-3 rounded-lg font-semibold text-sm flex items-center gap-1.5 transition-all whitespace-nowrap">
+                            Tuyển sinh Đại học <i class="fa-solid fa-chevron-down text-[10px] opacity-75"></i>
+                        </a>
+                        <ul class="dropdown-menu-list">
+                            <li><a href="#" onclick="openExamInfo('thptqg')"><i class="fa-solid fa-book-bookmark mr-2.5 text-brandTeal"></i>1. Kỳ thi Tốt nghiệp THPT</a></li>
+                            <li><a href="#" onclick="openExamInfo('tsa')"><i class="fa-solid fa-lightbulb mr-2.5 text-brandTeal"></i>2. Kỳ thi ĐGTD Bách Khoa TSA</a></li>
+                            <li><a href="#" onclick="openExamInfo('hsa')"><i class="fa-solid fa-file-invoice mr-2.5 text-brandTeal"></i>3. Kỳ thi ĐGNL Hà Nội HSA</a></li>
+                            <li><a href="#" onclick="openExamInfo('vact')"><i class="fa-solid fa-star mr-2.5 text-brandTeal"></i>4. Kỳ thi ĐGNL HCM V-ACT</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="nav-item-dropdown">
+                        <a href="#" class="text-slate-200 hover:text-brandTeal hover:bg-slate-800/50 px-4 py-3 rounded-lg font-semibold text-sm flex items-center gap-1.5 transition-all whitespace-nowrap">
+                            Công cụ tra cứu <i class="fa-solid fa-chevron-down text-[10px] opacity-75"></i>
+                        </a>
+                        <ul class="dropdown-menu-list">
+                            <li><a href="#" onclick="showSection('calc')"><i class="fa-solid fa-calculator mr-2.5 text-brandTeal"></i>Tính điểm học bạ nâng cao</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        
+        <section id="sec-home" class="space-y-12">
+            <div class="relative bg-gradient-to-br from-slate-900 via-slate-900 to-[#112230] rounded-3xl overflow-hidden shadow-2xl border border-slate-800">
+                <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-brandTeal/10 via-transparent to-transparent"></div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 p-8 lg:p-14 relative z-10 items-center">
+                    <div class="lg:col-span-7 space-y-6">
+                        <span class="inline-flex items-center gap-1.5 bg-brandTeal/10 border border-brandTeal/30 text-brandTeal px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase">
+                            <i class="fa-solid fa-circle-nodes animate-pulse"></i> Cập nhật năm học mới 2026
+                        </span>
+                        <h1 class="text-3xl lg:text-5xl font-extrabold leading-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-slate-400">
+                            CHƯƠNG TRÌNH THI THỬ & TƯ VẤN XÉT TUYỂN
+                        </h1>
+                        <p class="text-slate-400 text-sm lg:text-base leading-relaxed max-w-xl">
+                            Cung cấp các công cụ trắc nghiệm thông minh định hướng nghề nghiệp, chọn khối thi lớp 10, tính điểm học bạ tự động cùng hệ thống thông tin đầy đủ về các kỳ thi xét tuyển đại học hàng đầu (HSA, TSA, V-ACT, THPT).
+                        </p>
+                        <div class="flex items-center space-x-6 text-sm text-slate-300">
+                            <div class="flex items-center space-x-2">
+                                <i class="fa-solid fa-shield-halved text-brandGreen text-lg"></i> 
+                                <span>Chính xác &amp; Bảo mật</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fa-solid fa-chart-line text-brandTeal text-lg"></i> 
+                                <span>Cập nhật liên tục 2026</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-slate-950/90 p-6 lg:p-8 rounded-2xl border border-slate-800/80 shadow-2xl relative">
+                        <div class="absolute -top-3 -right-3 bg-brandTeal text-slate-950 px-3 py-1 text-[10px] font-black rounded-bl-lg rounded-tr-lg shadow-neon-teal uppercase">
+                            Tư vấn Free
+                        </div>
+                        <h3 class="text-lg font-extrabold text-brandTeal mb-5 flex items-center gap-2">
+                            <i class="fa-solid fa-pen-to-square"></i> ĐĂNG KÝ NHẬN TƯ VẤN MIỄN PHÍ
+                        </h3>
+                        <p class="text-xs text-slate-400 mb-4">Dành cho cả phụ huynh và học sinh có mong muốn tư vấn lộ trình học tập, chọn nghề phù hợp.</p>
+                        <form id="leadForm" onsubmit="handleLeadRegister(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Họ tên của bạn <span class="text-red-500">*</span></label>
+                                <input type="text" required class="w-full bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-brandTeal focus:ring-1 focus:ring-brandTeal transition-all" placeholder="Nguyễn Văn A">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Lớp <span class="text-red-500">*</span></label>
+                                    <input type="text" required class="w-full bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-brandTeal focus:ring-1 focus:ring-brandTeal transition-all" placeholder="Ví dụ: 12A1">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Số điện thoại <span class="text-red-500">*</span></label>
+                                    <input type="tel" required class="w-full bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-brandTeal focus:ring-1 focus:ring-brandTeal transition-all" placeholder="0987xxxxxx">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Vấn đề cần hỗ trợ tư vấn <span class="text-red-500">*</span></label>
+                                <select required class="w-full bg-slate-900 border border-slate-800 rounded-lg p-2.5 text-sm text-slate-300 focus:outline-none focus:border-brandTeal focus:ring-1 focus:ring-brandTeal transition-all">
+                                    <option value="" disabled selected>-- Chọn nội dung cần hỗ trợ --</option>
+                                    <option value="Tu van MBTI">Tư vấn hướng nghiệp (MBTI)</option>
+                                    <option value="Tu van Chon Ban">Tư vấn chọn ban lớp 10</option>
+                                    <option value="Tu van xet hoc ba">Tư vấn phương thức xét học bạ</option>
+                                    <option value="On thi rieng">Tư vấn ôn thi HSA / TSA / V-ACT</option>
+                                    <option value="Khac">Khác</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full bg-gradient-to-r from-brandTeal to-brandTealDark hover:shadow-neon-teal text-slate-950 py-3 rounded-lg font-black text-sm tracking-widest uppercase transition-all duration-300">
+                                GỬI THÔNG TIN LIÊN HỆ
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-8 space-y-6">
+                    <h2 class="text-xl font-bold text-brandTeal flex items-center gap-2.5 border-b border-slate-800 pb-3">
+                        <i class="fa-solid fa-newspaper"></i> TIN TỨC &amp; SỰ KIỆN KHẢO SÁT
+                    </h2>
+                    
+                    <div class="bg-slate-900/50 rounded-2xl border border-slate-800/80 overflow-hidden flex flex-col md:flex-row transition-all hover:border-brandTeal/30 hover:-translate-y-1 duration-300">
+                        <div class="md:w-1/3 bg-gradient-to-tr from-[#111e2e] to-[#1e3a5f] p-8 text-brandTeal flex flex-col justify-between">
+                            <i class="fa-solid fa-graduation-cap text-5xl opacity-40"></i>
+                            <div>
+                                <span class="bg-brandTeal/10 text-brandTeal border border-brandTeal/20 px-2 py-0.5 rounded text-[10px] font-bold">Xu hướng 2026</span>
+                                <h4 class="text-lg font-bold text-white mt-2">Kỳ Thi Mới 2026</h4>
+                            </div>
+                        </div>
+                        <div class="p-6 md:w-2/3 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 mb-2 hover:text-brandTeal transition-colors cursor-pointer">Cập nhật thông tin tuyển sinh đại học và định hướng giáo dục mới</h3>
+                                <p class="text-slate-400 text-sm line-clamp-3">Trong bối cảnh cấu trúc tuyển sinh đổi mới mạnh mẽ, các phương thức thi riêng như ĐGNL HSA, ĐGTD TSA và ĐGNL V-ACT đóng vai trò cực kỳ quan trọng.</p>
+                            </div>
+                            <a href="#" onclick="alert('Đang kết nối cơ sở dữ liệu bài viết mới...')" class="text-brandTeal hover:underline text-xs font-bold flex items-center gap-1.5 mt-4">
+                                Xem chi tiết bài viết <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900/50 rounded-2xl border border-slate-800/80 overflow-hidden flex flex-col md:flex-row transition-all hover:border-brandTeal/30 hover:-translate-y-1 duration-300">
+                        <div class="md:w-1/3 bg-gradient-to-tr from-[#0d1f1a] to-[#134e3a] p-8 text-brandGreen flex flex-col justify-between">
+                            <i class="fa-solid fa-chart-pie text-5xl opacity-40"></i>
+                            <div>
+                                <span class="bg-brandGreen/10 text-brandGreen border border-brandGreen/20 px-2 py-0.5 rounded text-[10px] font-bold">Xét Tuyển Học Bạ</span>
+                                <h4 class="text-lg font-bold text-white mt-2">Quy Chế Xét Tuyển</h4>
+                            </div>
+                        </div>
+                        <div class="p-6 md:w-2/3 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-200 mb-2 hover:text-brandGreen transition-colors cursor-pointer">Công bố điều kiện điểm sàn nhận hồ sơ xét tuyển kết hợp 2026</h3>
+                                <p class="text-slate-400 text-sm line-clamp-3">Nhiều trường đại học công nghệ và kinh tế hàng đầu đã rục rịch công bố phương án tích hợp điểm học bạ nâng cao kèm chứng chỉ quốc tế.</p>
+                            </div>
+                            <a href="#" onclick="alert('Đang kết nối cơ sở dữ liệu quy định mới...')" class="text-brandGreen hover:underline text-xs font-bold flex items-center gap-1.5 mt-4">
+                                Xem chi tiết quy chế <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-4 space-y-6">
+                    <div class="bg-slate-900/40 p-6 rounded-2xl border border-slate-800">
+                        <h3 class="text-sm font-bold text-brandTeal border-l-4 border-brandTeal pl-3 mb-4 uppercase tracking-wider">Tiêu điểm nóng</h3>
+                        <div class="divide-y divide-slate-800 text-sm">
+                            <div class="py-3">
+                                <a href="#" onclick="alert('Đang cập nhật tài liệu ôn tập')" class="hover:text-brandTeal transition-colors block font-medium text-slate-300">
+                                    <span class="text-red-500 font-bold mr-1">[Mới]</span> Bí kíp luyện nhanh tư duy logic đạt điểm cao HSA 2026
+                                </a>
+                            </div>
+                            <div class="py-3">
+                                <a href="#" onclick="alert('Đang cập nhật tài liệu')" class="hover:text-brandTeal transition-colors block font-medium text-slate-300">
+                                    Cấu trúc đề minh họa tuyển sinh vào lớp 10 có thay đổi gì?
+                                </a>
+                            </div>
+                            <div class="py-3">
+                                <a href="#" onclick="alert('Đang cập nhật thông tin')" class="hover:text-brandTeal transition-colors block font-medium text-slate-300">
+                                    Cách chọn tổ hợp môn lớp 10 để tối ưu hóa khối thi đại học sau này
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-b from-slate-900 to-slate-950 p-6 rounded-2xl border border-brandTeal/10">
+                        <h3 class="text-sm font-extrabold text-brandTeal flex items-center gap-2 mb-4 uppercase tracking-wider">
+                            <i class="fa-solid fa-cube text-brandTeal"></i> Truy cập nhanh công cụ
+                        </h3>
+                        <ul class="space-y-4 text-sm font-semibold">
+                            <li>
+                                <a href="#" onclick="showSection('mbti')" class="flex items-center gap-2.5 text-slate-300 hover:text-brandTeal hover:translate-x-1.5 transition-all">
+                                    <i class="fa-solid fa-circle-play text-brandTeal/60 text-xs"></i> Trắc nghiệm tính cách MBTI
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" onclick="showSection('chon-ban')" class="flex items-center gap-2.5 text-slate-300 hover:text-brandTeal hover:translate-x-1.5 transition-all">
+                                    <i class="fa-solid fa-circle-play text-brandTeal/60 text-xs"></i> Trắc nghiệm chọn ban học lớp 10
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" onclick="showSection('calc')" class="flex items-center gap-2.5 text-slate-300 hover:text-brandTeal hover:translate-x-1.5 transition-all">
+                                    <i class="fa-solid fa-circle-play text-brandTeal/60 text-xs"></i> Tính điểm học bạ nâng cao &amp; Gợi ý khối thi
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-mbti" class="hidden space-y-6">
+            <div class="bg-slate-900/60 p-6 lg:p-10 rounded-3xl border border-slate-800 shadow-2xl max-w-3xl mx-auto">
+                <div class="text-center space-y-2 mb-8">
+                    <span class="text-brandTeal font-extrabold uppercase tracking-widest text-[10px] border border-brandTeal/20 px-3 py-1 rounded-full bg-brandTeal/5">Bài Test chuẩn hóa</span>
+                    <h2 class="text-2xl lg:text-3xl font-extrabold text-white">TRẮC NGHIỆM TÍNH CÁCH MBTI</h2>
+                    <p class="text-slate-400 text-sm">Khám phá thiên hướng tính cách và tìm ra môi trường làm việc phù hợp nhất với bạn.</p>
+                </div>
+
+                <form id="mbtiForm" class="space-y-6">
+                    <div class="bg-slate-950/80 p-5 rounded-2xl border border-slate-800/80 space-y-3">
+                        <p class="font-bold text-slate-200 text-sm flex gap-2">
+                            <span class="text-brandTeal">01.</span> Sau một tuần làm việc hay học tập căng thẳng, bạn thường thích làm gì?
+                        </p>
+                        <div class="space-y-2 text-sm text-slate-300 pl-7">
+                            <label class="flex items-center gap-3 cursor-pointer p-2 rounded-lg hover:bg-slate-900 transition-colors">
+                                <input type="radio" name="mbti_q1" value="E" required class="w-4 h-4 text-brandTeal bg-slate-900 border-slate-700 focus:ring-brandTeal"> 
+                                <span>Ra ngoài giao lưu, tụ tập và trò chuyện cùng bạn bè.</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer p-2 rounded-lg hover:bg-slate-900 transition-colors">
+                                <input type="radio" name="mbti_q1" value="I" class="w-4 h-4 text-brandTeal bg-slate-900 border-slate-700 focus:ring-brandTeal"> 
+                                <span>Ở nhà nghỉ ngơi, đọc sách, chơi game hoặc làm gì đó riêng tư.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950/80 p-5 rounded-2xl border border-slate-800/80 space-y-3">
+                        <p class="font-bold text-slate-200 text-sm flex gap-2">
+                            <span class="text-brandTeal">02.</span> Khi tiếp cận thông tin, bạn là người có xu hướng tập trung vào khía cạnh nào hơn?
+                        </p>
+                        <div class="space-y-2 text-sm text-slate-300 pl-7">
+                            <label class="flex items-center gap-3 cursor-pointer p-2 rounded-lg hover:bg-slate-900 transition-colors">
+                                <input type="radio" name="mbti_q2" value="S" required class="w-4 h-4 text-brandTeal bg-slate-900 border-slate-700 focus:ring-brandTeal"> 
+                                <span>Chi tiết thực tế, số liệu cụ thể rõ ràng và trải nghiệm hiện tại.</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer p-2 rounded-lg hover:bg-slate-900 transition-colors">
+                                <input type="radio" name="mbti_q2" value="N" class="w-4 h-4 text-brandTeal bg-slate-900 border-slate-700 focus:ring-brandTeal"> 
+                                <span>Ý tưởng lớn, bức tranh tổng quan, các mối liên kết trừu tượng và tương lai.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950/80 p-5 rounded-2xl border border-slate-800/80 space-y-3">
+                        <p class="font-bold text-slate-200 text-sm flex gap-2">
+                            <span class="text-brandTeal">03.</span> Khi phải ra một quyết định quan trọng, cơ sở chính của bạn là gì?
+                        </p>
+                        <div class="space-y-2 text-sm text-slate-300 pl-7">
+                            <label class="flex items-center gap-3 cursor-pointer p-2 rounded-lg hover:bg-slate-900 transition-colors">
+                                <input type="radio" name="mbti_q3" value="T" required class="w-4 h-4 text-brandTeal bg-slate-900 border-slate-700 focus:ring-brandTeal"> 
+                                <span>Lý trí khách quan, phân tích logic, sự thật và nguyên tắc đúng-sai.</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer p-2 rounded-lg hover:bg-slate-900 transition-colors">
+                                <input type="radio" name="mbti_q3" value="F" class="w-4 h-4 text-brandTeal bg-slate-900 border-slate-700 focus:ring-brandTeal"> 
+                                <span>Cảm xúc cá nhân, giá trị nhân văn và tác động đối với các mối quan hệ xung quanh.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950/80 p-5 rounded-2xl border border-slate-800/80 space-y-3">
+                        <p class="font-bold text-slate-200 text-sm flex gap-2">
+                            <span class="text-brandTeal">04.</span> Phong cách làm việc và quản lý lịch trình của bạn gần với xu hướng nào?
+                        </p>
+                        <div class="space-y-2 text-sm text-slate-300 pl-7">
+                            <label class="flex items-center gap-3 cursor-pointer p-2 rounded-lg hover:bg-slate-900 transition-colors">
+                                <input type="radio" name="mbti_q4" value="J" required class="w-4 h-4 text-brandTeal bg-slate-900 border-slate-700 focus:ring-brandTeal"> 
+                                <span>Lập kế hoạch rõ ràng, làm việc theo trình tự, đúng hẹn và kỷ luật.</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer p-2 rounded-lg hover:bg-slate-900 transition-colors">
+                                <input type="radio" name="mbti_q4" value="P" class="w-4 h-4 text-brandTeal bg-slate-900 border-slate-700 focus:ring-brandTeal"> 
+                                <span>Linh hoạt thích ứng, tùy hứng sáng tạo, thích giữ các lựa chọn mở đến phút chót.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pt-4 border-t border-slate-800/50">
+                        <button type="button" onclick="showSection('home')" class="text-slate-400 hover:text-brandTeal font-bold text-sm transition-all">
+                            <i class="fa-solid fa-arrow-left mr-1.5"></i> Quay lại Trang chủ
+                        </button>
+                        <button type="button" onclick="calculateMBTI()" class="bg-gradient-to-r from-brandTeal to-brandTealDark hover:shadow-neon-teal text-slate-950 px-8 py-3 rounded-lg font-extrabold text-sm tracking-wider uppercase transition-all duration-300">
+                            XEM KẾT QUẢ MBTI
+                        </button>
+                    </div>
+                </form>
+
+                <div id="mbtiResult" class="hidden mt-8 bg-slate-950 border border-brandTeal/30 p-6 rounded-2xl space-y-4 animate-pulse-once">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2 bg-brandTeal/10 text-brandTeal rounded-lg">
+                            <i class="fa-solid fa-face-smile text-2xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 font-semibold block">Nhóm tính cách của bạn</span>
+                            <h3 id="mbtiType" class="text-3xl font-black text-brandTeal tracking-wider"></h3>
+                        </div>
+                    </div>
+                    <p id="mbtiDesc" class="text-slate-300 text-sm leading-relaxed"></p>
+                    <div class="p-4 bg-slate-900/50 rounded-xl border border-slate-800">
+                        <h4 class="font-bold text-sm text-brandTeal mb-1.5 flex items-center gap-1.5">
+                            <i class="fa-solid fa-briefcase"></i> Gợi ý định hướng nghề nghiệp:
+                        </h4>
+                        <p id="mbtiJobs" class="text-sm font-semibold text-slate-200 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-chon-ban" class="hidden space-y-6">
+            <div class="bg-slate-900/60 p-6 lg:p-10 rounded-3xl border border-slate-800 shadow-2xl max-w-3xl mx-auto">
+                <div class="text-center space-y-2 mb-8">
+                    <span class="text-brandGreen font-extrabold uppercase tracking-widest text-[10px] border border-brandGreen/20 px-3 py-1 rounded-full bg-brandGreen/5">Dành cho học sinh sắp vào 10</span>
+                    <h2 class="text-2xl lg:text-3xl font-extrabold text-white">TRẮC NGHIỆM CHỌN BAN HỌC</h2>
+                    <p class="text-slate-400 text-sm">Hệ thống phân tích dựa trên sự hứng thú và sở trường để gợi ý định hướng khối Tự nhiên hay Xã hội phù hợp.</p>
+                </div>
+
+                <form id="chonBanForm" class="space-y-6">
+                    <div class="bg-slate-950/80 p-5 rounded-2xl border border-slate-800/80 space-y-3">
+                        <p class="font-bold text-slate-200 text-sm flex gap-2">
+                            <span class="text-brandGreen">01.</span> Bạn có hứng thú và làm tốt kiểu bài tập nào hơn?
+                        </p>
+                        <div class="space-y-2 text-sm text-slate-300 pl-7">
+                            <label class="flex items-center gap-3 cursor-pointer p-2 rounded-lg hover:bg-slate-900 transition-colors">
+                                <input type="radio" name="ban_q1" value="TN" required class="w-4 h-4 text-brandGreen bg-slate-900 border-slate-700 focus:ring-brandGreen"> 
+                                <span>Giải bài tập tính toán phức tạp, phân tích biểu đồ, lập luận logic.</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer p-2 rounded-lg hover:bg-slate-900 transition-colors">
+                                <input type="radio" name="ban_q1" value="XH" class="w-4 h-4 text-brandGreen bg-slate-900 border-slate-700 focus:ring-brandGreen"> 
+                                <span>Viết bài phân tích tác phẩm văn học, học ngoại ngữ, tranh biện xã hội.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950/80 p-5 rounded-2xl border border-slate-800/80 space-y-3">
+                        <p class="font-bold text-slate-200 text-sm flex gap-2">
+                            <span class="text-brandGreen">02.</span> Khi tự do lướt mạng xã hội hoặc đọc sách báo, chủ đề nào thu hút bạn?
+                        </p>
+                        <div class="space-y-2 text-sm text-slate-300 pl-7">
+                            <label class="flex items-center gap-3 cursor-pointer p-2 rounded-lg hover:bg-slate-900 transition-colors">
+                                <input type="radio" name="ban_q2" value="TN" required class="w-4 h-4 text-brandGreen bg-slate-900 border-slate-700 focus:ring-brandGreen"> 
+                                <span>Phát minh công nghệ mới, khám phá vũ trụ, lập trình, trí tuệ nhân tạo.</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer p-2 rounded-lg hover:bg-slate-900 transition-colors">
+                                <input type="radio" name="ban_q2" value="XH" class="w-4 h-4 text-brandGreen bg-slate-900 border-slate-700 focus:ring-brandGreen"> 
+                                <span>Tâm lý học, lịch sử thế giới, nghệ thuật, giao thoa văn hóa đa quốc gia.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950/80 p-5 rounded-2xl border border-slate-800/80 space-y-3">
+                        <p class="font-bold text-slate-200 text-sm flex gap-2">
+                            <span class="text-brandGreen">03.</span> Trong các buổi dã ngoại ngoại khóa thực tế, bạn thích hoạt động nào nhất?
+                        </p>
+                        <div class="space-y-2 text-sm text-slate-300 pl-7">
+                            <label class="flex items-center gap-3 cursor-pointer p-2 rounded-lg hover:bg-slate-900 transition-colors">
+                                <input type="radio" name="ban_q3" value="TN" required class="w-4 h-4 text-brandGreen bg-slate-900 border-slate-700 focus:ring-brandGreen"> 
+                                <span>Nghiên cứu cơ chế vận hành của tự nhiên, lấy mẫu đất/nước phân tích sinh học.</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer p-2 rounded-lg hover:bg-slate-900 transition-colors">
+                                <input type="radio" name="ban_q3" value="XH" class="w-4 h-4 text-brandGreen bg-slate-900 border-slate-700 focus:ring-brandGreen"> 
+                                <span>Phỏng vấn người dân địa phương, tìm hiểu phong tục, chụp ảnh làm tư liệu xã hội học.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pt-4 border-t border-slate-800/50">
+                        <button type="button" onclick="showSection('home')" class="text-slate-400 hover:text-brandGreen font-bold text-sm transition-all">
+                            <i class="fa-solid fa-arrow-left mr-1.5"></i> Quay lại Trang chủ
+                        </button>
+                        <button type="button" onclick="calculateChonBan()" class="bg-gradient-to-r from-brandGreen to-[#059669] hover:shadow-neon-green text-slate-950 px-8 py-3 rounded-lg font-extrabold text-sm tracking-wider uppercase transition-all duration-300">
+                            XEM GỢI Ý CHỌN BAN
+                        </button>
+                    </div>
+                </form>
+
+                <div id="chonBanResult" class="hidden mt-8 bg-slate-950 border border-brandGreen/30 p-6 rounded-2xl space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2 bg-brandGreen/10 text-brandGreen rounded-lg">
+                            <i class="fa-solid fa-compass text-2xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 font-semibold block">Định hướng đề xuất của bạn</span>
+                            <h3 id="banTypeResult" class="text-2xl font-black text-brandGreen tracking-wider"></h3>
+                        </div>
+                    </div>
+                    <p id="banDescResult" class="text-slate-300 text-sm leading-relaxed"></p>
+                    <div class="p-4 bg-slate-900/50 rounded-xl border border-slate-800">
+                        <h4 class="font-bold text-sm text-brandGreen mb-1.5 flex items-center gap-1.5">
+                            <i class="fa-solid fa-list-check"></i> Các môn tổ hợp gợi ý:
+                        </h4>
+                        <p id="banSubjectsSuggest" class="text-sm font-semibold text-slate-200 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-calc" class="hidden space-y-6">
+            <div class="bg-slate-900/60 p-6 lg:p-10 rounded-3xl border border-slate-800 shadow-2xl">
+                <div class="text-center space-y-2 mb-8 max-w-2xl mx-auto">
+                    <span class="text-brandTeal font-extrabold uppercase tracking-widest text-[10px] border border-brandTeal/20 px-3 py-1 rounded-full bg-brandTeal/5">Học bạ tự động</span>
+                    <h2 class="text-2xl lg:text-3xl font-extrabold text-white">TÍNH ĐIỂM HỌC BẠ &amp; ĐỀ XUẤT TỔ HỢP</h2>
+                    <p class="text-slate-400 text-sm">Nhập điểm trung bình của bạn để hệ thống tự động tính toán tổng điểm và đề xuất tổ hợp khối xét tuyển có điểm số cao nhất.</p>
+                </div>
+
+                <form id="academicCalcForm" onsubmit="calculateAdvancedScore(event)" class="space-y-6">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="space-y-1">
+                            <label class="block text-xs font-bold text-slate-400 uppercase">1. Toán học</label>
+                            <input type="number" step="0.01" min="0" max="10" required id="sub_toan" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-brandTeal transition-all" placeholder="0.0">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block text-xs font-bold text-slate-400 uppercase">2. Vật lý</label>
+                            <input type="number" step="0.01" min="0" max="10" required id="sub_ly" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-brandTeal transition-all" placeholder="0.0">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block text-xs font-bold text-slate-400 uppercase">3. Hóa học</label>
+                            <input type="number" step="0.01" min="0" max="10" required id="sub_hoa" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-brandTeal transition-all" placeholder="0.0">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block text-xs font-bold text-slate-400 uppercase">4. Sinh học</label>
+                            <input type="number" step="0.01" min="0" max="10" required id="sub_sinh" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-brandTeal transition-all" placeholder="0.0">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block text-xs font-bold text-slate-400 uppercase">5. Ngữ văn</label>
+                            <input type="number" step="0.01" min="0" max="10" required id="sub_van" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-brandTeal transition-all" placeholder="0.0">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block text-xs font-bold text-slate-400 uppercase">6. Lịch sử</label>
+                            <input type="number" step="0.01" min="0" max="10" required id="sub_su" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-brandTeal transition-all" placeholder="0.0">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block text-xs font-bold text-slate-400 uppercase">7. Địa lý</label>
+                            <input type="number" step="0.01" min="0" max="10" required id="sub_dia" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-brandTeal transition-all" placeholder="0.0">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block text-xs font-bold text-slate-400 uppercase">8. Tiếng Anh</label>
+                            <input type="number" step="0.01" min="0" max="10" required id="sub_anh" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-brandTeal transition-all" placeholder="0.0">
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center pt-4 border-t border-slate-800/50">
+                        <button type="button" onclick="showSection('home')" class="text-slate-400 hover:text-brandTeal font-bold text-sm transition-all">
+                            <i class="fa-solid fa-arrow-left mr-1.5"></i> Quay lại
+                        </button>
+                        <button type="submit" class="bg-gradient-to-r from-brandTeal to-brandTealDark hover:shadow-neon-teal text-slate-950 px-8 py-3 rounded-lg font-black text-sm tracking-wider uppercase transition-all duration-300">
+                            TÍNH TOÁN KẾT QUẢ
+                        </button>
+                    </div>
+                </form>
+
+                <div id="calcResult" class="hidden mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-5 bg-gradient-to-br from-[#112230] to-slate-950 p-6 rounded-2xl border border-brandTeal/30 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <span class="bg-brandTeal/10 text-brandTeal border border-brandTeal/20 px-3 py-1 rounded text-[10px] font-extrabold uppercase tracking-wider">Tổ hợp tốt nhất</span>
+                            <h3 id="topComboName" class="text-xl font-black text-white"></h3>
+                            <p class="text-slate-400 text-xs">Đây là khối thi giúp bạn tối ưu hóa điểm xét tuyển vào học bạ đại học dựa trên bảng điểm cá nhân.</p>
+                        </div>
+                        <div class="mt-8">
+                            <span class="text-xs text-slate-400 font-semibold block">Tổng điểm quy đổi</span>
+                            <span id="topComboScore" class="text-5xl font-black text-brandTeal">0.0</span>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-slate-950 p-6 rounded-2xl border border-slate-800/80 space-y-4">
+                        <h4 class="font-bold text-sm text-slate-300 uppercase tracking-wider">Điểm số các khối thi khác của bạn:</h4>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between border-b border-slate-900 pb-1.5">
+                                <span class="text-slate-400">A00 (Toán, Vật lý, Hóa học):</span>
+                                <span class="font-bold text-slate-200" id="score_A00">0.0</span>
+                            </div>
+                            <div class="flex justify-between border-b border-slate-900 pb-1.5">
+                                <span class="text-slate-400">A01 (Toán, Vật lý, Tiếng Anh):</span>
+                                <span class="font-bold text-slate-200" id="score_A01">0.0</span>
+                            </div>
+                            <div class="flex justify-between border-b border-slate-900 pb-1.5">
+                                <span class="text-slate-400">B00 (Toán, Hóa học, Sinh học):</span>
+                                <span class="font-bold text-slate-200" id="score_B00">0.0</span>
+                            </div>
+                            <div class="flex justify-between border-b border-slate-900 pb-1.5">
+                                <span class="text-slate-400">C00 (Ngữ văn, Lịch sử, Địa lý):</span>
+                                <span class="font-bold text-slate-200" id="score_C00">0.0</span>
+                            </div>
+                            <div class="flex justify-between border-b border-slate-900 pb-1.5">
+                                <span class="text-slate-400">D01 (Toán, Ngữ văn, Tiếng Anh):</span>
+                                <span class="font-bold text-slate-200" id="score_D01">0.0</span>
+                            </div>
+                            <div class="flex justify-between border-b border-slate-900 pb-1.5">
+                                <span class="text-slate-400">D07 (Toán, Hóa học, Tiếng Anh):</span>
+                                <span class="font-bold text-slate-200" id="score_D07">0.0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="examModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[999] flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl max-w-2xl w-full p-6 lg:p-8 relative space-y-5 animate-slide-down">
+            <span onclick="closeExamModal()" class="absolute top-4 right-4 text-2xl text-slate-400 hover:text-white cursor-pointer transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </span>
+            <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
+                <div class="p-2 bg-brandTeal/10 text-brandTeal rounded-lg">
+                    <i class="fa-solid fa-graduation-cap text-xl"></i>
+                </div>
+                <h3 id="examModalTitle" class="text-xl font-extrabold text-white"></h3>
+            </div>
+            <div id="examModalBody" class="text-slate-300 text-sm leading-relaxed space-y-4 max-h-[60vh] overflow-y-auto pr-2">
+                </div>
+            <div class="flex justify-end border-t border-slate-800/80 pt-4">
+                <button onclick="closeExamModal()" class="bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs px-6 py-2.5 rounded-lg transition-colors">
+                    Đóng cửa sổ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-slate-950 border-t border-slate-900 py-10 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+            <div class="flex items-center justify-center space-x-2">
+                <span class="text-brandTeal font-black">HƯỚNG NGHIỆP TD</span>
+                <span class="text-slate-600">|</span>
+                <span class="text-slate-400 text-sm">Cơ sở giáo dục trực tuyến hàng đầu</span>
+            </div>
+            <p class="text-slate-500 text-xs leading-relaxed max-w-md mx-auto">
+                Cam kết cung cấp các dữ liệu học tập, thuật toán trắc nghiệm tính cách chính xác cao giúp các thế hệ học sinh Việt Nam tối ưu hóa lộ trình tuyển sinh 2026.
+            </p>
+            <div class="text-[10px] text-slate-600">
+                &copy; 2026 Hướng nghiệp TD. Bảo lưu toàn bộ quyền tác giả.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Điều hướng SPA động
+        function showSection(sectionId) {
+            const sections = ['home', 'mbti', 'chon-ban', 'calc'];
+            sections.forEach(sec => {
+                const element = document.getElementById(`sec-${sec}`);
+                if (sec === sectionId) {
+                    element.classList.remove('hidden');
+                } else {
+                    element.classList.add('hidden');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Đăng ký tư vấn thành công
+        function handleLeadRegister(event) {
+            event.preventDefault();
+            alert("Chúc mừng bạn đã đăng ký tư vấn thành công! Chuyên gia từ Hướng nghiệp TD sẽ liên hệ hỗ trợ bạn qua Số điện thoại trong vòng 24h tới.");
+            document.getElementById('leadForm').reset();
+        }
+
+        // THUẬT TOÁN TÍNH KẾT QUẢ MBTI
+        function calculateMBTI() {
+            const form = document.getElementById('mbtiForm');
+            if (!form.reportValidity()) return;
+
+            const q1 = document.querySelector('input[name="mbti_q1"]:checked').value;
+            const q2 = document.querySelector('input[name="mbti_q2"]:checked').value;
+            const q3 = document.querySelector('input[name="mbti_q3"]:checked').value;
+            const q4 = document.querySelector('input[name="mbti_q4"]:checked').value;
+
+            const mbti = q1 + q2 + q3 + q4;
+
+            const mbtiData = {
+                'ISTJ': { desc: 'Người có trách nhiệm, đáng tin cậy, thực tế và luôn hành động có kế hoạch rõ ràng.', jobs: 'Kế toán, Luật sư, Phân tích dữ liệu, Hành chính.' },
+                'ISFJ': { desc: 'Người tận tụy, ấm áp, có tinh thần trách nhiệm cao và thích chăm sóc bảo vệ mọi người.', jobs: 'Y tá, Giáo viên, Trợ lý xã hội, Nhân viên Chăm sóc khách hàng.' },
+                'INFJ': { desc: 'Nhà lý tưởng hóa, sâu sắc, có tầm nhìn rộng mở và muốn cống hiến giá trị lâu dài.', jobs: 'Nhà tâm lý học, Nhà văn, Chuyên viên thiết kế, Nghiên cứu khoa học.' },
+                'INTJ': { desc: 'Nhà tư duy chiến lược, độc lập, luôn mong muốn cải tiến quy trình một cách toàn diện.', jobs: 'Lập trình viên, Quản trị hệ thống, Kỹ sư phần cứng, Chuyên viên phân tích tài chính.' },
+                'ISTP': { desc: 'Người thích khám phá thực tế, linh hoạt, khéo léo trong việc xử lý các tình huống kỹ thuật.', jobs: 'Kỹ sư cơ khí, Lập trình viên nhúng, Thiết kế công nghiệp.' },
+                'ISFP': { desc: 'Người nghệ sĩ nhạy cảm, yêu nghệ thuật, sống chan hòa và thích tận hưởng khoảnh khắc thực tế.', jobs: 'Thiết kế đồ họa, Nhiếp ảnh gia, Thời trang, Nhạc sĩ.' },
+                'INFP': { desc: 'Người duy tâm lý tưởng, vị tha, luôn tìm kiếm ý nghĩa cuộc sống qua những giá trị sâu xa.', jobs: 'Nhà văn, Biên kịch, Nhà hoạt động xã hội, Nhà nhân học.' },
+                'INTP': { desc: 'Nhà tư duy logic vượt trội, thích các lý thuyết trừu tượng, đam mê nghiên cứu khoa học.', jobs: 'Lập trình viên, Chuyên gia Trí tuệ nhân tạo (AI), Nhà Toán học.' },
+                'ESTP': { desc: 'Người tràn đầy năng lượng, thực tế, thích hành động ngay và xử lý các vấn đề khẩn cấp nhanh nhạy.', jobs: 'Kinh doanh, Môi giới bất động sản, Quản trị sự kiện.' },
+                'ESFP': { desc: 'Người tràn ngập nhiệt huyết, thích là trung tâm của đám đông, giỏi lan tỏa năng lượng tích cực.', jobs: 'Diễn viên, Hướng dẫn viên du lịch, Chuyên viên truyền thông.' },
+                'ENFP': { desc: 'Nhà kiến tạo sáng tạo, nhiệt tình, có khả năng truyền cảm hứng rất lớn cho mọi người xung quanh.', jobs: 'Marketing, Quan hệ công chúng (PR), Sáng tạo nội dung TikTok/YouTube.' },
+                'ENTP': { desc: 'Nhà đổi mới sắc bén, thích tranh biện, khám phá các cơ hội kinh doanh mới đầy tính thử thách.', jobs: 'Nhà sáng lập Startup, Quản trị sản phẩm (Product Owner), Tư vấn chiến lược.' },
+                'ESTJ': { desc: 'Người quản lý thực tế, có tổ chức, luôn theo đuổi hiệu quả công việc một cách tối đa.', jobs: 'Quản lý dự án, Sĩ quan chỉ huy, Chuyên viên nhân sự.' },
+                'ESFJ': { desc: 'Người thích kết nối xã hội, ấm áp, luôn hướng về cộng đồng và giữ chuẩn mực tốt.', jobs: 'Nhân sự, Quản trị khách sạn, Biên tập viên sự kiện.' },
+                'ENFJ': { desc: 'Nhà lãnh đạo lôi cuốn, đồng cảm sâu sắc, có tầm ảnh hưởng lớn giúp nâng tầm đồng đội.', jobs: 'Nhà giáo dục, Đào tạo nhân sự, Nhà tâm lý học xã hội.' },
+                'ENTJ': { desc: 'Nhà lãnh đạo có tầm nhìn xa, quyết đoán, sinh ra để quản lý các hệ thống lớn và lập chiến lược.', jobs: 'Giám đốc điều hành (CEO), Tư vấn quản trị doanh nghiệp, Kỹ sư giải pháp.' }
+            };
+
+            const result = mbtiData[mbti] || { desc: 'Nhóm tính cách đa năng, dễ thích nghi.', jobs: 'Kinh doanh, Quản lý dự án.' };
+
+            document.getElementById('mbtiType').innerText = mbti;
+            document.getElementById('mbtiDesc').innerText = result.desc;
+            document.getElementById('mbtiJobs').innerText = result.jobs;
+            
+            const resultDiv = document.getElementById('mbtiResult');
+            resultDiv.classList.remove('hidden');
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // THUẬT TOÁN TÍNH CHỌN BAN LỚP 10
+        function calculateChonBan() {
+            const form = document.getElementById('chonBanForm');
+            if (!form.reportValidity()) return;
+
+            const q1 = document.querySelector('input[name="ban_q1"]:checked').value;
+            const q2 = document.querySelector('input[name="ban_q2"]:checked').value;
+            const q3 = document.querySelector('input[name="ban_q3"]:checked').value;
+
+            let scoreTN = 0;
+            let scoreXH = 0;
+
+            [q1, q2, q3].forEach(val => {
+                if (val === 'TN') scoreTN++;
+                if (val === 'XH') scoreXH++;
+            });
+
+            const resultDiv = document.getElementById('chonBanResult');
+            const banType = document.getElementById('banTypeResult');
+            const banDesc = document.getElementById('banDescResult');
+            const banSubjects = document.getElementById('banSubjectsSuggest');
+
+            if (scoreTN > scoreXH) {
+                banType.innerText = "BAN KHOA HỌC TỰ NHIÊN (KHTN)";
+                banDesc.innerText = "Bạn có xu hướng tư duy logic chặt chẽ, tiếp thu nhanh các môn kỹ thuật, số học và nguyên lý tự nhiên. Bạn thích giải quyết các vấn đề dựa trên thực nghiệm, cơ chế kỹ thuật cụ thể.";
+                banSubjects.innerText = "Học sinh nên chọn tổ hợp các môn chuyên sâu bao gồm: Toán học, Vật lý, Hóa học và Sinh học cùng Công nghệ thông tin.";
+            } else {
+                banType.innerText = "BAN KHOA HỌC XÃ HỘI (KHXH)";
+                banDesc.innerText = "Bạn có tâm hồn phong phú, nhạy bén về ngôn ngữ, văn hóa và lịch sử. Bạn phù hợp với việc giao tiếp xã hội, phân tích hành vi con người và bộc lộ sự đồng cảm thông qua văn bản hoặc phát ngôn.";
+                banSubjects.innerText = "Học sinh nên chọn tổ hợp các môn chuyên sâu bao gồm: Ngữ văn, Lịch sử, Địa lý và Giáo dục kinh tế & pháp luật cùng Ngoại ngữ mới.";
+            }
+
+            resultDiv.classList.remove('hidden');
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // THUẬT TOÁN TÍNH ĐIỂM HỌC BẠ NÂNG CAO
+        function calculateAdvancedScore(event) {
+            event.preventDefault();
+
+            const toan = parseFloat(document.getElementById('sub_toan').value);
+            const ly = parseFloat(document.getElementById('sub_ly').value);
+            const hoa = parseFloat(document.getElementById('sub_hoa').value);
+            const sinh = parseFloat(document.getElementById('sub_sinh').value);
+            const van = parseFloat(document.getElementById('sub_van').value);
+            const su = parseFloat(document.getElementById('sub_su').value);
+            const dia = parseFloat(document.getElementById('sub_dia').value);
+            const anh = parseFloat(document.getElementById('sub_anh').value);
+
+            const combinations = {
+                'A00 (Toán, Vật lý, Hóa học)': toan + ly + hoa,
+                'A01 (Toán, Vật lý, Tiếng Anh)': toan + ly + anh,
+                'B00 (Toán, Hóa học, Sinh học)': toan + hoa + sinh,
+                'C00 (Ngữ văn, Lịch sử, Địa lý)': van + su + dia,
+                'D01 (Toán, Ngữ văn, Tiếng Anh)': toan + van + anh,
+                'D07 (Toán, Hóa học, Tiếng Anh)': toan + hoa + anh
+            };
+
+            let bestCombo = '';
+            let maxScore = -1;
+
+            for (const [key, score] of Object.entries(combinations)) {
+                if (score > maxScore) {
+                    maxScore = score;
+                    bestCombo = key;
+                }
+            }
+
+            document.getElementById('topComboName').innerText = bestCombo;
+            document.getElementById('topComboScore').innerText = maxScore.toFixed(2);
+
+            document.getElementById('score_A00').innerText = combinations['A00 (Toán, Vật lý, Hóa học)'].toFixed(2);
+            document.getElementById('score_A01').innerText = combinations['A01 (Toán, Vật lý, Tiếng Anh)'].toFixed(2);
+            document.getElementById('score_B00').innerText = combinations['B00 (Toán, Hóa học, Sinh học)'].toFixed(2);
+            document.getElementById('score_C00').innerText = combinations['C00 (Ngữ văn, Lịch sử, Địa lý)'].toFixed(2);
+            document.getElementById('score_D01').innerText = combinations['D01 (Toán, Ngữ văn, Tiếng Anh)'].toFixed(2);
+            document.getElementById('score_D07').innerText = combinations['D07 (Toán, Hóa học, Tiếng Anh)'].toFixed(2);
+
+            const resultDiv = document.getElementById('calcResult');
+            resultDiv.classList.remove('hidden');
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // MODAL CHI TIẾT 4 KỲ THI
+        const examDetails = {
+            'thptqg': {
+                title: 'Kỳ thi Tốt nghiệp THPT Quốc gia',
+                body: `<p class="font-semibold text-brandTeal text-base mb-2">Tổng quan kỳ thi:</p>
+                       <p class="mb-4">Kỳ thi quốc gia bắt buộc để xét công nhận tốt nghiệp THPT và làm căn cứ quan trọng để đăng ký xét tuyển sinh đại học (phương thức 100).</p>
+                       <p class="font-semibold text-brandTeal text-base mb-2">Cấu trúc bài thi 2026:</p>
+                       <ul class="list-disc pl-5 space-y-2 mb-4">
+                           <li><b>Môn bắt buộc:</b> Toán và Ngữ văn (Bắt buộc với tất cả học sinh).</li>
+                           <li><b>Môn tự chọn:</b> Học sinh được chọn thêm 2 môn trong số các môn: Ngoại ngữ, Vật lý, Hóa học, Sinh học, Lịch sử, Địa lý, Tin học, Công nghệ.</li>
+                           <li><b>Hình thức thi:</b> Ngữ văn thi tự luận, các môn còn lại thi trắc nghiệm khách quan trên giấy.</li>
+                       </ul>`
+            },
+            'tsa': {
+                title: 'Kỳ thi Đánh giá tư duy Bách Khoa (TSA)',
+                body: `<p class="font-semibold text-brandTeal text-base mb-2">Tổng quan kỳ thi:</p>
+                       <p class="mb-4">Kỳ thi do Đại học Bách Khoa Hà Nội chủ trì, tập trung đánh giá năng lực tư duy toán học, đọc hiểu và giải quyết vấn đề kỹ thuật.</p>
+                       <p class="font-semibold text-brandTeal text-base mb-2">Cấu trúc bài thi (150 phút, Thang điểm 100):</p>
+                       <ul class="list-disc pl-5 space-y-2 mb-4">
+                           <li><b>Phần 1: Tư duy Toán học (40 phút):</b> Đánh giá tư duy định lượng của thí sinh qua các bài toán trắc nghiệm kéo thả, điền số, chọn phương án đúng.</li>
+                           <li><b>Phần 2: Tư duy Đọc hiểu (30 phút):</b> Đọc các văn bản khoa học, kỹ thuật, đời sống xã hội để giải quyết câu hỏi sâu sắc.</li>
+                           <li><b>Phần 3: Tư duy Khoa học/Giải quyết vấn đề (80 phút):</b> Khảo sát năng lực thực nghiệm lý thuyết, kiến thức liên ngành (Vật lý, Hóa học, Sinh học).</li>
+                       </ul>`
+            },
+            'hsa': {
+                title: 'Kỳ thi Đánh giá năng lực Đại học Quốc gia Hà Nội (HSA)',
+                body: `<p class="font-semibold text-brandTeal text-base mb-2">Tổng quan kỳ thi:</p>
+                       <p class="mb-4">Kỳ thi quy mô lớn nhất miền Bắc do ĐHQGHN tổ chức, thi trực tiếp trên máy tính với câu hỏi phân loại cực tốt.</p>
+                       <p class="font-semibold text-brandTeal text-base mb-2">Cấu trúc bài thi (150 câu trắc nghiệm - 195 phút, Thang điểm 150):</p>
+                       <ul class="list-disc pl-5 space-y-2 mb-4">
+                           <li><b>Phần 1: Tư duy định lượng (Toán học):</b> 50 câu hỏi - Thời gian: 75 phút.</li>
+                           <li><b>Phần 2: Tư duy định tính (Ngữ văn - Ngôn ngữ):</b> 50 câu hỏi - Thời gian: 60 phút.</li>
+                           <li><b>Phần 3: Khoa học (Tự nhiên & Xã hội):</b> 50 câu hỏi - Thời gian: 60 phút.</li>
+                       </ul>`
+            },
+            'vact': {
+                title: 'Kỳ thi Đánh giá năng lực ĐHQG TP. Hồ Chí Minh (VNU-HCM - V-ACT)',
+                body: `<p class="font-semibold text-brandTeal text-base mb-2">Tổng quan kỳ thi:</p>
+                       <p class="mb-4">Kỳ thi đánh giá năng lực cơ bản của học sinh để xét tuyển trực tiếp vào các trường Đại học thành viên ĐHQG-HCM và hàng chục trường đại học liên kết khu vực phía Nam.</p>
+                       <p class="font-semibold text-brandTeal text-base mb-2">Cấu trúc bài thi (120 câu trắc nghiệm - 150 phút, Thang điểm 1200):</p>
+                       <ul class="list-disc pl-5 space-y-2 mb-4">
+                           <li><b>Phần 1: Sử dụng ngôn ngữ (600 điểm):</b> Gồm 20 câu Tiếng Việt và 20 câu Tiếng Anh, đánh giá kỹ năng diễn đạt và phân tích ngữ cảnh.</li>
+                           <li><b>Phần 2: Toán học, tư duy logic, phân tích số liệu (300 điểm):</b> Gồm 30 câu hỏi liên quan đến tư duy giải quyết vấn đề toán học và đọc hiểu số liệu.</li>
+                           <li><b>Phần 3: Giải quyết vấn đề (300 điểm):</b> Gồm 50 câu hỏi liên ngành kiểm tra kiến thức Khoa học tự nhiên & Xã hội.</li>
+                       </ul>`
+            }
+        };
+
+        function openExamInfo(examKey) {
+            const data = examDetails[examKey];
+            if (data) {
+                document.getElementById('examModalTitle').innerText = data.title;
+                document.getElementById('examModalBody').innerHTML = data.body;
+                document.getElementById('examModal').classList.remove('hidden');
+            }
+        }
+
+        function closeExamModal() {
+            document.getElementById('examModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
